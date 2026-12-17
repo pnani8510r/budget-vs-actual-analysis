@@ -1,0 +1,95 @@
+// ============================================================================
+// DAX Measures Library — Budget vs Actual Analysis (FY 2025)
+// Create a dedicated "_Measures" table in Power BI Desktop and add these:
+// ============================================================================
+
+// --- 1. Core Financial KPIs ---
+Total Budget =
+SUM(Fact_Budget_Actual[Budget_USD])
+
+Total Actual =
+SUM(Fact_Budget_Actual[Actual_USD])
+
+Variance ($) =
+[Total Actual] - [Total Budget]
+
+Variance (%) =
+DIVIDE([Variance ($)], [Total Budget], 0)
+
+Budget Utilization (%) =
+DIVIDE([Total Actual], [Total Budget], 0)
+
+
+// --- 2. Over-Budget Risk & Exception Metrics ---
+Over Budget Count =
+CALCULATE(
+    COUNTROWS(Fact_Budget_Actual),
+    Fact_Budget_Actual[Variance_Pct] > 0.05
+)
+
+Over Budget Exposure ($) =
+CALCULATE(
+    [Variance ($)],
+    FILTER(
+        Fact_Budget_Actual,
+        Fact_Budget_Actual[Variance_USD] > 0
+    )
+)
+
+Budget Health Status =
+VAR _VarPct = [Variance (%)]
+RETURN
+SWITCH(
+    TRUE(),
+    _VarPct > 0.05, "Over Budget",
+    _VarPct < 0,    "Under Budget",
+    "Within Threshold"
+)
+
+Variance Status Color =
+IF([Variance (%)] > 0.05, "#DC2626", IF([Variance (%)] < 0, "#059669", "#D97706"))
+
+
+// --- 3. Time Intelligence (Requires Dim_Date[Month_Start_Date] marked as Date Table) ---
+YTD Budget =
+TOTALYTD([Total Budget], Dim_Date[Month_Start_Date])
+
+YTD Actual =
+TOTALYTD([Total Actual], Dim_Date[Month_Start_Date])
+
+YTD Variance ($) =
+[YTD Actual] - [YTD Budget]
+
+Prior Month Actual =
+CALCULATE(
+    [Total Actual],
+    PREVIOUSMONTH(Dim_Date[Month_Start_Date])
+)
+
+MoM Actual Change (%) =
+VAR _Prev = [Prior Month Actual]
+RETURN
+DIVIDE([Total Actual] - _Prev, _Prev, BLANK())
+
+
+// --- 4. Dynamic Ranking & AI Narrative Measure ---
+Top Over-Budget Department =
+VAR _Ranked =
+    TOPN(
+        1,
+        SUMMARIZE(
+            ALLSELECTED(Dim_Department[Department_Name]),
+            Dim_Department[Department_Name],
+            "@Var", [Variance ($)]
+        ),
+        [@Var], DESC
+    )
+RETURN
+MAXX(_Ranked, Dim_Department[Department_Name])
+
+Dynamic Executive Insight =
+VAR _VarPct = FORMAT([Variance (%)], "+0.0%;-0.0%;0.0%")
+VAR _TopDept = [Top Over-Budget Department]
+RETURN
+"Overall spend variance is " & _VarPct &
+" vs. budget. Primary overrun driver in current selection: " & _TopDept & "."

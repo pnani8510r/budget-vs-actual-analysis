@@ -1,0 +1,343 @@
+{
+  "kpis": {
+    "total_budget": 12443090,
+    "total_actual": 12548000,
+    "net_variance_usd": 104910,
+    "net_variance_pct": 0.0084,
+    "over_budget_count": 38,
+    "total_records": 360
+  },
+  "executive_summary": "FY 2025 total actual spend reached $12,548,000 against a budget of $12,443,090, resulting in a net overrun of +$104,910 (+0.8%) across 38 over-budget records (>5% threshold). Overruns are heavily concentrated in West (+$137,110, +4.7%) and Sales & Marketing (+$123,150, +4.7%), peaking in Q4 (+1.7%). Support functions like Human Resources (-4.7%) offset part of the overrun.",
+  "ai_mode": "Built-in Statistical & Narrative AI Engine",
+  "top_hotspots": [
+    {
+      "key": "West \u00d7 Sales & Marketing",
+      "budget": 616740,
+      "actual": 740740,
+      "variance_usd": 124000,
+      "variance_pct": 0.2011,
+      "count": 12,
+      "over_count": 12
+    },
+    {
+      "key": "East \u00d7 IT Infrastructure",
+      "budget": 393950,
+      "actual": 454630,
+      "variance_usd": 60680,
+      "variance_pct": 0.154,
+      "count": 12,
+      "over_count": 12
+    },
+    {
+      "key": "West \u00d7 Engineering",
+      "budget": 704560,
+      "actual": 749330,
+      "variance_usd": 44770,
+      "variance_pct": 0.0635,
+      "count": 12,
+      "over_count": 8
+    },
+    {
+      "key": "North \u00d7 Operations",
+      "budget": 494730,
+      "actual": 527950,
+      "variance_usd": 33220,
+      "variance_pct": 0.0671,
+      "count": 12,
+      "over_count": 6
+    },
+    {
+      "key": "Central \u00d7 Sales & Marketing",
+      "budget": 433620,
+      "actual": 438880,
+      "variance_usd": 5260,
+      "variance_pct": 0.0121,
+      "count": 12,
+      "over_count": 0
+    }
+  ],
+  "top_hotspots_text": [
+    "West \u00d7 Sales & Marketing: Actual $740,740 vs Budget $616,740 (+$124,000 / +20.1%, 12/12 months over threshold)",
+    "East \u00d7 IT Infrastructure: Actual $454,630 vs Budget $393,950 (+$60,680 / +15.4%, 12/12 months over threshold)",
+    "West \u00d7 Engineering: Actual $749,330 vs Budget $704,560 (+$44,770 / +6.3%, 8/12 months over threshold)",
+    "North \u00d7 Operations: Actual $527,950 vs Budget $494,730 (+$33,220 / +6.7%, 6/12 months over threshold)",
+    "Central \u00d7 Sales & Marketing: Actual $438,880 vs Budget $433,620 (+$5,260 / +1.2%, 0/12 months over threshold)"
+  ],
+  "anomalies": [
+    {
+      "Transaction_ID": "TXN-1350",
+      "Month": "Dec",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 54190,
+      "Actual_USD": 68510,
+      "Variance_USD": 14320,
+      "Variance_Pct": 0.2643,
+      "Z_Score": 4.4
+    },
+    {
+      "Transaction_ID": "TXN-1230",
+      "Month": "Aug",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 51700,
+      "Actual_USD": 65540,
+      "Variance_USD": 13840,
+      "Variance_Pct": 0.2677,
+      "Z_Score": 4.46
+    },
+    {
+      "Transaction_ID": "TXN-1320",
+      "Month": "Nov",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 53320,
+      "Actual_USD": 65740,
+      "Variance_USD": 12420,
+      "Variance_Pct": 0.2329,
+      "Z_Score": 3.88
+    },
+    {
+      "Transaction_ID": "TXN-1260",
+      "Month": "Sep",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 50970,
+      "Actual_USD": 63370,
+      "Variance_USD": 12400,
+      "Variance_Pct": 0.2433,
+      "Z_Score": 4.05
+    },
+    {
+      "Transaction_ID": "TXN-1290",
+      "Month": "Oct",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 54430,
+      "Actual_USD": 66120,
+      "Variance_USD": 11690,
+      "Variance_Pct": 0.2148,
+      "Z_Score": 3.59
+    },
+    {
+      "Transaction_ID": "TXN-1200",
+      "Month": "Jul",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 49270,
+      "Actual_USD": 59700,
+      "Variance_USD": 10430,
+      "Variance_Pct": 0.2117,
+      "Z_Score": 3.53
+    },
+    {
+      "Transaction_ID": "TXN-1140",
+      "Month": "May",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 49160,
+      "Actual_USD": 58590,
+      "Variance_USD": 9430,
+      "Variance_Pct": 0.1918,
+      "Z_Score": 3.21
+    },
+    {
+      "Transaction_ID": "TXN-1050",
+      "Month": "Feb",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 50560,
+      "Actual_USD": 59250,
+      "Variance_USD": 8690,
+      "Variance_Pct": 0.1719,
+      "Z_Score": 2.88
+    },
+    {
+      "Transaction_ID": "TXN-1020",
+      "Month": "Jan",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 49500,
+      "Actual_USD": 57510,
+      "Variance_USD": 8010,
+      "Variance_Pct": 0.1618,
+      "Z_Score": 2.71
+    },
+    {
+      "Transaction_ID": "TXN-1110",
+      "Month": "Apr",
+      "Region": "West",
+      "Department": "Sales & Marketing",
+      "Category": "Marketing Campaigns",
+      "Budget_USD": 48420,
+      "Actual_USD": 56070,
+      "Variance_USD": 7650,
+      "Variance_Pct": 0.158,
+      "Z_Score": 2.65
+    }
+  ],
+  "anomalies_text": [
+    "Dec \u2014 West Sales & Marketing (Marketing Campaigns): +$14,320 (+26.4%, Z=4.4)",
+    "Aug \u2014 West Sales & Marketing (Marketing Campaigns): +$13,840 (+26.8%, Z=4.46)",
+    "Nov \u2014 West Sales & Marketing (Marketing Campaigns): +$12,420 (+23.3%, Z=3.88)",
+    "Sep \u2014 West Sales & Marketing (Marketing Campaigns): +$12,400 (+24.3%, Z=4.05)",
+    "Oct \u2014 West Sales & Marketing (Marketing Campaigns): +$11,690 (+21.5%, Z=3.59)",
+    "Jul \u2014 West Sales & Marketing (Marketing Campaigns): +$10,430 (+21.2%, Z=3.53)"
+  ],
+  "recommendations": [
+    "Cap Q3\u2013Q4 discretionary campaign spend in West \u00d7 Sales & Marketing using weekly pacing alerts at 90% budget utilization.",
+    "Audit cloud instance sizing and reserved-instance coverage for East \u00d7 IT Infrastructure to eliminate steady monthly creep.",
+    "Reallocate ~3\u20134% surplus from under-budget West \u00d7 Human Resources (-5.0%) or enforce Q4 pre-approval gates for North Operations.",
+    "Automate monthly Power BI threshold alerts whenever rolling Variance (%) exceeds +5.0% or Z-Score >= 1.65."
+  ],
+  "by_region": [
+    {
+      "key": "West",
+      "budget": 2948150,
+      "actual": 3085260,
+      "variance_usd": 137110,
+      "variance_pct": 0.0465,
+      "count": 72,
+      "over_count": 20
+    },
+    {
+      "key": "East",
+      "budget": 2479610,
+      "actual": 2510710,
+      "variance_usd": 31100,
+      "variance_pct": 0.0125,
+      "count": 72,
+      "over_count": 12
+    },
+    {
+      "key": "North",
+      "budget": 2593020,
+      "actual": 2592080,
+      "variance_usd": -940,
+      "variance_pct": -0.0004,
+      "count": 72,
+      "over_count": 6
+    },
+    {
+      "key": "Central",
+      "budget": 2088580,
+      "actual": 2060990,
+      "variance_usd": -27590,
+      "variance_pct": -0.0132,
+      "count": 72,
+      "over_count": 0
+    },
+    {
+      "key": "South",
+      "budget": 2333730,
+      "actual": 2298960,
+      "variance_usd": -34770,
+      "variance_pct": -0.0149,
+      "count": 72,
+      "over_count": 0
+    }
+  ],
+  "by_department": [
+    {
+      "key": "Sales & Marketing",
+      "budget": 2604070,
+      "actual": 2727220,
+      "variance_usd": 123150,
+      "variance_pct": 0.0473,
+      "count": 60,
+      "over_count": 12
+    },
+    {
+      "key": "IT Infrastructure",
+      "budget": 1989500,
+      "actual": 2039590,
+      "variance_usd": 50090,
+      "variance_pct": 0.0252,
+      "count": 60,
+      "over_count": 12
+    },
+    {
+      "key": "Engineering",
+      "budget": 2985420,
+      "actual": 3012340,
+      "variance_usd": 26920,
+      "variance_pct": 0.009,
+      "count": 60,
+      "over_count": 8
+    },
+    {
+      "key": "Operations",
+      "budget": 2376010,
+      "actual": 2401360,
+      "variance_usd": 25350,
+      "variance_pct": 0.0107,
+      "count": 60,
+      "over_count": 6
+    },
+    {
+      "key": "Finance & Admin",
+      "budget": 1117310,
+      "actual": 1060930,
+      "variance_usd": -56380,
+      "variance_pct": -0.0505,
+      "count": 60,
+      "over_count": 0
+    },
+    {
+      "key": "Human Resources",
+      "budget": 1370780,
+      "actual": 1306560,
+      "variance_usd": -64220,
+      "variance_pct": -0.0468,
+      "count": 60,
+      "over_count": 0
+    }
+  ],
+  "by_quarter": [
+    {
+      "key": "Q1",
+      "budget": 3057470,
+      "actual": 3070260,
+      "variance_usd": 12790,
+      "variance_pct": 0.0042,
+      "count": 90,
+      "over_count": 9
+    },
+    {
+      "key": "Q2",
+      "budget": 3061550,
+      "actual": 3072800,
+      "variance_usd": 11250,
+      "variance_pct": 0.0037,
+      "count": 90,
+      "over_count": 8
+    },
+    {
+      "key": "Q3",
+      "budget": 3056970,
+      "actual": 3081250,
+      "variance_usd": 24280,
+      "variance_pct": 0.0079,
+      "count": 90,
+      "over_count": 9
+    },
+    {
+      "key": "Q4",
+      "budget": 3267100,
+      "actual": 3323690,
+      "variance_usd": 56590,
+      "variance_pct": 0.0173,
+      "count": 90,
+      "over_count": 12
+    }
+  ]
+}

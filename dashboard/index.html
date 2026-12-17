@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Budget vs Actual Analysis — Power BI & AI Executive Dashboard</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --blue: #2B5C8F;
+    --accent: #0EA5E9;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --red: #DC2626;
+    --red-bg: #FEE2E2;
+    --green: #059669;
+    --green-bg: #D1FAE5;
+    --amber: #D97706;
+    --amber-bg: #FEF3C7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Top Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+  }
+
+  .topbar h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .topbar p {
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    margin-top: 2px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-primary { background: #38BDF8; color: #0F172A; }
+
+  .container {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 16px 20px 28px;
+  }
+
+  /* Slicer Bar */
+  .slicers {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .slicer-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .slicer-group select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    background: #F8FAFC;
+    color: var(--text);
+    outline: none;
+  }
+
+  .slicer-group select:focus {
+    border-color: var(--blue);
+    background: #fff;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 1024px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 13px 15px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .kpi-card.alert { border-top-color: var(--red); }
+  .kpi-card.good { border-top-color: var(--green); }
+
+  .kpi-title {
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+  }
+
+  .kpi-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Dashboard Rows */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .grid-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 1000px) {
+    .grid-2, .grid-equal { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .panel-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .panel-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #E0F2FE;
+    color: #0369A1;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    align-items: center;
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 4px;
+  }
+
+  /* SVG Charts */
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  svg text {
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+
+  /* Matrix Heatmap */
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  table.matrix th, table.matrix td {
+    border: 1px solid var(--border);
+    padding: 7px 6px;
+    text-align: center;
+  }
+
+  table.matrix th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  table.matrix td.row-hdr {
+    text-align: left;
+    font-weight: 700;
+    background: #F8FAFC;
+    color: var(--navy);
+    padding-left: 10px;
+  }
+
+  table.matrix td.heat-cell {
+    cursor: pointer;
+    font-weight: 600;
+    transition: outline 0.1s;
+  }
+
+  table.matrix td.heat-cell:hover {
+    outline: 2px solid var(--navy);
+  }
+
+  /* AI Panel */
+  .ai-panel {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #0EA5E9;
+  }
+
+  .ai-summary-box {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 0.86rem;
+    color: #1E3A8A;
+    margin-bottom: 12px;
+  }
+
+  .ai-subhead {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--blue);
+    margin: 10px 0 6px;
+  }
+
+  .ai-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+  }
+
+  .ai-list li {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+  }
+
+  /* Exceptions Table */
+  .table-scroll {
+    max-height: 290px;
+    overflow-y: auto;
+  }
+
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.81rem;
+  }
+
+  table.data-tbl th {
+    position: sticky;
+    top: 0;
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 0.75rem;
+  }
+
+  table.data-tbl td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.data-tbl tr:nth-child(even) td { background: #F8FAFC; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); }
+
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.1s;
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>Budget vs Actual Analysis — Executive BI & AI Dashboard</h1>
+      <p>FY 2025 Corporate Spend Analytics | Star-Schema Model (Excel + Power BI DAX + AI Variance Insights)</p>
+    </div>
+    <div class="topbar-actions">
+      <input type="file" id="csvUpload" accept=".csv" hidden />
+      <label for="csvUpload" class="btn btn-light" style="cursor:pointer;">Upload Custom CSV</label>
+      <button class="btn btn-light" id="defaultBtn" style="display:none;">Default Data</button>
+      <button class="btn btn-light" id="resetBtn">Reset Slicers</button>
+      <button class="btn btn-primary" id="exportBtn">Export Filtered CSV</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Interactive Slicers -->
+    <div class="slicers">
+      <div class="slicer-group">
+        <label for="fQuarter">Quarter</label>
+        <select id="fQuarter"><option value="ALL">All Quarters (FY25)</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="fRegion">Region</label>
+        <select id="fRegion"><option value="ALL">All Regions</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="fDept">Department</label>
+        <select id="fDept"><option value="ALL">All Departments</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="fStatus">Budget Status</label>
+        <select id="fStatus"><option value="ALL">All Statuses</option></select>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Total Budget</div>
+        <div class="kpi-value" id="kpiBudget">$0</div>
+        <div class="kpi-sub" id="kpiRecords">0 records selected</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Total Actual Spend</div>
+        <div class="kpi-value" id="kpiActual">$0</div>
+        <div class="kpi-sub" id="kpiUtil">0.0% utilization</div>
+      </div>
+      <div class="kpi-card" id="cardVarUsd">
+        <div class="kpi-title">Net Variance ($)</div>
+        <div class="kpi-value" id="kpiVarUsd">$0</div>
+        <div class="kpi-sub">Actual minus Budget</div>
+      </div>
+      <div class="kpi-card" id="cardVarPct">
+        <div class="kpi-title">Net Variance (%)</div>
+        <div class="kpi-value" id="kpiVarPct">0.0%</div>
+        <div class="kpi-sub" id="kpiHealth">Status</div>
+      </div>
+      <div class="kpi-card alert">
+        <div class="kpi-title">Over-Budget Alerts (&gt;5%)</div>
+        <div class="kpi-value" id="kpiOverCount">0</div>
+        <div class="kpi-sub" id="kpiOverRate">0.0% of line items</div>
+      </div>
+    </div>
+
+    <!-- Row 1: Department Chart + Monthly Trend -->
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Department Budget vs Actual</div>
+          <div class="legend">
+            <span><i class="legend-dot" style="background:#94A3B8"></i>Budget</span>
+            <span><i class="legend-dot" style="background:#1B365D"></i>Actual</span>
+            <span><i class="legend-dot" style="background:#DC2626"></i>Over &gt;5%</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="deptChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Monthly Budget vs Actual Burn Trend</div>
+          <div class="legend">
+            <span><i class="legend-dot" style="background:#64748B"></i>Budget</span>
+            <span><i class="legend-dot" style="background:#0EA5E9"></i>Actual</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="trendChart"></div>
+      </div>
+    </div>
+
+    <!-- Row 2: Region × Dept Heatmap + AI Variance Insights -->
+    <div class="grid-equal">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Region × Department Variance (%) Matrix</div>
+          <span class="panel-badge">Click cell to filter</span>
+        </div>
+        <div class="chart-wrap" id="heatmapMatrix"></div>
+      </div>
+
+      <div class="panel ai-panel">
+        <div class="panel-header">
+          <div class="panel-title">AI Variance Insights & Cost Recommendations</div>
+          <span class="panel-badge" id="aiModeBadge">AI Engine</span>
+        </div>
+        <div class="ai-summary-box" id="aiLiveSummary"></div>
+        <div class="ai-subhead">Top Over-Budget Hotspots</div>
+        <ul class="ai-list" id="aiHotspots"></ul>
+        <div class="ai-subhead">Recommended Cost Actions</div>
+        <ul class="ai-list" id="aiRecs"></ul>
+      </div>
+    </div>
+
+    <!-- Row 3: Top Over-Budget Line Items Table -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Top Over-Budget Variance Line Items (Sorted by Variance $)</div>
+        <span class="panel-badge" id="tblCountBadge">0 rows</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>Txn ID</th>
+              <th>Month</th>
+              <th>Quarter</th>
+              <th>Region</th>
+              <th>Department</th>
+              <th>Category</th>
+              <th>Budget ($)</th>
+              <th>Actual ($)</th>
+              <th>Variance ($)</th>
+              <th>Variance (%)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="txnBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script src="data_bundle.js"></script>
+  <script>
+    (function () {
+      const bundle = window.BUDGET_DATA || { rows: [], insights: {} };
+      const defaultRows = bundle.rows;
+      let allRows = defaultRows.slice();
+      let baseInsights = bundle.insights;
+      let isCustomDataset = false;
+
+      const fQuarter = document.getElementById("fQuarter");
+      const fRegion = document.getElementById("fRegion");
+      const fDept = document.getElementById("fDept");
+      const fStatus = document.getElementById("fStatus");
+      const defaultBtn = document.getElementById("defaultBtn");
+      const csvUpload = document.getElementById("csvUpload");
+      const tooltip = document.getElementById("tooltip");
+
+      const fmtUSD = (v) => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US");
+      const fmtVarUSD = (v) => (v > 0 ? "+$" : v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US");
+      const fmtPct = (v) => (v > 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+
+      function populateSelect(sel, defaultLabel, items) {
+        sel.innerHTML = `<option value="ALL">${defaultLabel}</option>`;
+        items.forEach((val) => {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          sel.appendChild(opt);
+        });
+      }
+
+      function rebuildSlicers() {
+        populateSelect(fQuarter, "All Quarters", [...new Set(allRows.map((r) => r.Quarter))]);
+        populateSelect(fRegion, "All Regions", [...new Set(allRows.map((r) => r.Region))]);
+        populateSelect(fDept, "All Departments", [...new Set(allRows.map((r) => r.Department))]);
+        populateSelect(fStatus, "All Statuses", ["Over Budget", "Within Threshold", "Under Budget"]);
+      }
+
+      rebuildSlicers();
+
+      function showTip(evt, html) {
+        tooltip.innerHTML = html;
+        tooltip.style.opacity = "1";
+        tooltip.style.left = Math.min(window.innerWidth - 230, evt.clientX + 12) + "px";
+        tooltip.style.top = (evt.clientY - 10) + "px";
+      }
+
+      function hideTip() {
+        tooltip.style.opacity = "0";
+      }
+
+      function getFilteredRows() {
+        return allRows.filter((r) => {
+          if (fQuarter.value !== "ALL" && r.Quarter !== fQuarter.value) return false;
+          if (fRegion.value !== "ALL" && r.Region !== fRegion.value) return false;
+          if (fDept.value !== "ALL" && r.Department !== fDept.value) return false;
+          if (fStatus.value !== "ALL" && r.Status !== fStatus.value) return false;
+          return true;
+        });
+      }
+
+      function aggregateBy(rows, key) {
+        const map = new Map();
+        rows.forEach((r) => {
+          const k = r[key];
+          if (!map.has(k)) map.set(k, { key: k, budget: 0, actual: 0, count: 0 });
+          const obj = map.get(k);
+          obj.budget += r.Budget_USD;
+          obj.actual += r.Actual_USD;
+          obj.count += 1;
+        });
+        return [...map.values()].map((d) => ({
+          ...d,
+          varUsd: d.actual - d.budget,
+          varPct: d.budget ? (d.actual - d.budget) / d.budget : 0,
+        }));
+      }
+
+      function renderKPIs(rows) {
+        const budget = rows.reduce((s, r) => s + r.Budget_USD, 0);
+        const actual = rows.reduce((s, r) => s + r.Actual_USD, 0);
+        const varUsd = actual - budget;
+        const varPct = budget ? varUsd / budget : 0;
+        const util = budget ? actual / budget : 0;
+        const overCount = rows.filter((r) => r.Variance_Pct > 0.05).length;
+
+        document.getElementById("kpiBudget").textContent = fmtUSD(budget);
+        document.getElementById("kpiRecords").textContent = `${rows.length} line items`;
+        document.getElementById("kpiActual").textContent = fmtUSD(actual);
+        document.getElementById("kpiUtil").textContent = `${(util * 100).toFixed(1)}% utilization`;
+        document.getElementById("kpiVarUsd").textContent = fmtVarUSD(varUsd);
+        document.getElementById("kpiVarPct").textContent = fmtPct(varPct);
+        document.getElementById("kpiOverCount").textContent = overCount;
+        document.getElementById("kpiOverRate").textContent = rows.length
+          ? `${((overCount / rows.length) * 100).toFixed(1)}% of selection`
+          : "0.0% of selection";
+
+        const health = varPct > 0.05 ? "Over Budget (>5%)" : varPct < 0 ? "Under Budget" : "Within Threshold";
+        document.getElementById("kpiHealth").textContent = health;
+
+        const c1 = document.getElementById("cardVarUsd");
+        const c2 = document.getElementById("cardVarPct");
+        c1.className = "kpi-card " + (varPct > 0.05 ? "alert" : varPct < 0 ? "good" : "");
+        c2.className = "kpi-card " + (varPct > 0.05 ? "alert" : varPct < 0 ? "good" : "");
+      }
+
+      function renderDeptChart(rows) {
+        const container = document.getElementById("deptChart");
+        const data = aggregateBy(rows, "Department").sort((a, b) => b.actual - a.actual);
+        if (!data.length) {
+          container.innerHTML = "<p style='color:#64748B;padding:24px'>No matching data.</p>";
+          return;
+        }
+        const W = 620, H = 265, pad = { t: 18, r: 16, b: 56, l: 62 };
+        const maxVal = Math.max(...data.flatMap((d) => [d.budget, d.actual])) * 1.12;
+        const chartW = W - pad.l - pad.r;
+        const chartH = H - pad.t - pad.b;
+        const groupW = chartW / data.length;
+        const barW = Math.min(26, groupW * 0.34);
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">`;
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.t + (chartH * i) / 4;
+          const val = maxVal * (1 - i / 4);
+          svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B">$${Math.round(val / 1000)}k</text>`;
+        }
+
+        data.forEach((d, idx) => {
+          const cx = pad.l + idx * groupW + groupW / 2;
+          const hB = (d.budget / maxVal) * chartH;
+          const hA = (d.actual / maxVal) * chartH;
+          const yB = pad.t + chartH - hB;
+          const yA = pad.t + chartH - hA;
+          const actColor = d.varPct > 0.05 ? "#DC2626" : "#1B365D";
+          const tip = `<b>${d.key}</b><br>Budget: ${fmtUSD(d.budget)}<br>Actual: ${fmtUSD(d.actual)}<br>Variance: ${fmtVarUSD(d.varUsd)} (${fmtPct(d.varPct)})`;
+
+          svg += `<rect x="${cx - barW - 2}" y="${yB}" width="${barW}" height="${hB}" rx="3" fill="#94A3B8" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+          svg += `<rect x="${cx + 2}" y="${yA}" width="${barW}" height="${hA}" rx="3" fill="${actColor}" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+          const shortLbl = d.key.length > 13 ? d.key.slice(0, 12) + "…" : d.key;
+          svg += `<text x="${cx}" y="${H - 28}" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">${shortLbl}</text>`;
+          svg += `<text x="${cx}" y="${H - 13}" text-anchor="middle" font-size="9.5" fill="${d.varPct > 0.05 ? '#DC2626' : '#059669'}">${fmtPct(d.varPct)}</text>`;
+        });
+
+        svg += `</svg>`;
+        container.innerHTML = svg;
+        container.querySelectorAll("rect[data-tip]").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTip(e, el.getAttribute("data-tip")));
+          el.addEventListener("mouseleave", hideTip);
+        });
+      }
+
+      function renderTrendChart(rows) {
+        const container = document.getElementById("trendChart");
+        const order = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const agg = aggregateBy(rows, "Month");
+        const map = new Map(agg.map((d) => [d.key, d]));
+        const data = order.filter((m) => map.has(m)).map((m) => map.get(m));
+
+        if (!data.length) {
+          container.innerHTML = "<p style='color:#64748B;padding:24px'>No matching data.</p>";
+          return;
+        }
+
+        const W = 560, H = 265, pad = { t: 18, r: 20, b: 42, l: 58 };
+        const maxVal = Math.max(...data.flatMap((d) => [d.budget, d.actual])) * 1.1;
+        const minVal = Math.min(...data.flatMap((d) => [d.budget, d.actual])) * 0.85;
+        const span = Math.max(1, maxVal - minVal);
+        const chartW = W - pad.l - pad.r;
+        const chartH = H - pad.t - pad.b;
+
+        const ptX = (i) => pad.l + (data.length === 1 ? chartW / 2 : (i * chartW) / (data.length - 1));
+        const ptY = (v) => pad.t + chartH - ((v - minVal) / span) * chartH;
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">`;
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.t + (chartH * i) / 4;
+          const val = maxVal - (span * i) / 4;
+          svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#E2E8F0" />`;
+          svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B">$${Math.round(val / 1000)}k</text>`;
+        }
+
+        const bPts = data.map((d, i) => `${ptX(i)},${ptY(d.budget)}`).join(" ");
+        const aPts = data.map((d, i) => `${ptX(i)},${ptY(d.actual)}`).join(" ");
+        svg += `<polyline fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="5,4" points="${bPts}" />`;
+        svg += `<polyline fill="none" stroke="#0EA5E9" stroke-width="2.8" points="${aPts}" />`;
+
+        data.forEach((d, i) => {
+          const x = ptX(i);
+          const yB = ptY(d.budget);
+          const yA = ptY(d.actual);
+          const tip = `<b>${d.key} 2025</b><br>Budget: ${fmtUSD(d.budget)}<br>Actual: ${fmtUSD(d.actual)}<br>Variance: ${fmtVarUSD(d.varUsd)} (${fmtPct(d.varPct)})`;
+          svg += `<circle cx="${x}" cy="${yB}" r="3.5" fill="#64748B" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+          svg += `<circle cx="${x}" cy="${yA}" r="4.5" fill="${d.varPct > 0.05 ? '#DC2626' : '#0EA5E9'}" stroke="#fff" stroke-width="1.5" data-tip="${tip.replace(/"/g, '&quot;')}" />`;
+          svg += `<text x="${x}" y="${H - 16}" text-anchor="middle" font-size="10" fill="#334155">${d.key}</text>`;
+        });
+
+        svg += `</svg>`;
+        container.innerHTML = svg;
+        container.querySelectorAll("circle[data-tip]").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTip(e, el.getAttribute("data-tip")));
+          el.addEventListener("mouseleave", hideTip);
+        });
+      }
+
+      function heatColor(pct) {
+        if (pct >= 0.14) return { bg: "#FCA5A5", fg: "#7F1D1D" };
+        if (pct > 0.05) return { bg: "#FEE2E2", fg: "#991B1B" };
+        if (pct >= 0) return { bg: "#FEF3C7", fg: "#92400E" };
+        return { bg: "#D1FAE5", fg: "#065F46" };
+      }
+
+      function renderHeatmap(rows) {
+        const regions = [...new Set(allRows.map((r) => r.Region))];
+        const depts = [...new Set(allRows.map((r) => r.Department))];
+        const pairs = new Map();
+        rows.forEach((r) => {
+          const k = r.Region + "|" + r.Department;
+          if (!pairs.has(k)) pairs.set(k, { budget: 0, actual: 0 });
+          const p = pairs.get(k);
+          p.budget += r.Budget_USD;
+          p.actual += r.Actual_USD;
+        });
+
+        let html = `<table class="matrix"><thead><tr><th>Region \\ Dept</th>`;
+        depts.forEach((d) => {
+          html += `<th>${d.replace("Human Resources", "HR").replace("IT Infrastructure", "IT Infra").replace("Finance & Admin", "Finance")}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+
+        regions.forEach((reg) => {
+          html += `<tr><td class="row-hdr">${reg}</td>`;
+          depts.forEach((dept) => {
+            const p = pairs.get(reg + "|" + dept);
+            if (!p || !p.budget) {
+              html += `<td style="color:#94A3B8">—</td>`;
+            } else {
+              const pct = (p.actual - p.budget) / p.budget;
+              const c = heatColor(pct);
+              html += `<td class="heat-cell" data-reg="${reg}" data-dept="${dept}" style="background:${c.bg};color:${c.fg}">${fmtPct(pct)}</td>`;
+            }
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody></table>`;
+
+        const el = document.getElementById("heatmapMatrix");
+        el.innerHTML = html;
+        el.querySelectorAll(".heat-cell").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            fRegion.value = cell.dataset.reg;
+            fDept.value = cell.dataset.dept;
+            function parseCsvLine(line) {
+        const out = [];
+        let cur = "", inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = !inQuotes; }
+          else if (ch === "," && !inQuotes) { out.push(cur.trim()); cur = ""; }
+          else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function parseCustomCsv(text) {
+        const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter((l) => l.trim());
+        if (lines.length < 2) throw new Error("CSV must have a header row and at least 1 data row.");
+        const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+        const findCol = (candidates) => headers.findIndex((h) => candidates.includes(h));
+
+        const idxTxn = findCol(["transactionid", "txnid", "id"]);
+        const idxMonth = findCol(["month", "monthname"]);
+        const idxQuarter = findCol(["quarter", "qtr"]);
+        const idxRegion = findCol(["region", "regionname", "area"]);
+        const idxDept = findCol(["department", "dept", "departmentname"]);
+        const idxCat = findCol(["category", "expensecategory", "type"]);
+        const idxBudget = findCol(["budgetusd", "budget", "budgetamount", "planned"]);
+        const idxActual = findCol(["actualusd", "actual", "actualamount", "spend", "expense"]);
+
+        if (idxBudget === -1 || idxActual === -1) {
+          throw new Error("CSV must contain Budget (e.g. Budget or Budget_USD) and Actual (e.g. Actual or Actual_USD) columns.");
+        }
+
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          if (cols.length < 2) continue;
+          const budget = parseFloat((cols[idxBudget] || "0").replace(/[$,]/g, "")) || 0;
+          const actual = parseFloat((cols[idxActual] || "0").replace(/[$,]/g, "")) || 0;
+          const varUsd = actual - budget;
+          const varPct = budget ? varUsd / budget : 0;
+          const status = varPct > 0.05 ? "Over Budget" : varPct < 0 ? "Under Budget" : "Within Threshold";
+          parsed.push({
+            Transaction_ID: idxTxn >= 0 && cols[idxTxn] ? cols[idxTxn] : `CSV-${1000 + i}`,
+            Month: idxMonth >= 0 && cols[idxMonth] ? cols[idxMonth].slice(0, 3) : "Jan",
+            Quarter: idxQuarter >= 0 && cols[idxQuarter] ? cols[idxQuarter] : "Q1",
+            Region: idxRegion >= 0 && cols[idxRegion] ? cols[idxRegion] : "General",
+            Department: idxDept >= 0 && cols[idxDept] ? cols[idxDept] : "General",
+            Category: idxCat >= 0 && cols[idxCat] ? cols[idxCat] : "Operating Expense",
+            Budget_USD: budget,
+            Actual_USD: actual,
+            Variance_USD: varUsd,
+            Variance_Pct: varPct,
+            Status: status,
+          });
+        }
+        return parsed;
+      }
+
+      csvUpload.addEventListener("change", (evt) => {
+        const file = evt.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = parseCustomCsv(e.target.result);
+            if (!parsed.length) throw new Error("No valid rows found in CSV.");
+            allRows = parsed;
+            isCustomDataset = true;
+            defaultBtn.style.display = "inline-block";
+            rebuildSlicers();
+            updateDashboard();
+          } catch (err) {
+            alert("Could not load CSV: " + err.message);
+          }
+        };
+        reader.readAsText(file);
+        csvUpload.value = "";
+      });
+
+      defaultBtn.addEventListener("click", () => {
+        allRows = defaultRows.slice();
+        isCustomDataset = false;
+        defaultBtn.style.display = "none";
+        rebuildSlicers();
+        updateDashboard();
+      });
+
+      updateDashboard();
+          });
+        });
+      }
+
+      function renderAIInsights(rows) {
+        document.getElementById("aiModeBadge").textContent = isCustomDataset
+          ? "Live Custom CSV AI"
+          : (baseInsights.ai_mode || "AI Engine");
+        const isUnfiltered =
+          !isCustomDataset &&
+          fQuarter.value === "ALL" &&
+          fRegion.value === "ALL" &&
+          fDept.value === "ALL" &&
+          fStatus.value === "ALL";
+
+        if (isUnfiltered && baseInsights.executive_summary) {
+          document.getElementById("aiLiveSummary").textContent = baseInsights.executive_summary;
+        } else {
+          const budget = rows.reduce((s, r) => s + r.Budget_USD, 0);
+          const actual = rows.reduce((s, r) => s + r.Actual_USD, 0);
+          const varUsd = actual - budget;
+          const varPct = budget ? varUsd / budget : 0;
+          const topDept = aggregateBy(rows, "Department").sort((a, b) => b.varUsd - a.varUsd)[0];
+          const topReg = aggregateBy(rows, "Region").sort((a, b) => b.varUsd - a.varUsd)[0];
+          const overCount = rows.filter((r) => r.Variance_Pct > 0.05).length;
+          document.getElementById("aiLiveSummary").textContent = rows.length
+            ? `${isCustomDataset ? "Custom CSV" : "Filtered view"} (${rows.length} items): Actual spend is ${fmtUSD(actual)} vs. ${fmtUSD(budget)} budget (${fmtVarUSD(varUsd)}, ${fmtPct(varPct)}) with ${overCount} over-budget alert(s). Top variance drivers: ${topReg ? topReg.key : "N/A"} region and ${topDept ? topDept.key + " (" + fmtVarUSD(topDept.varUsd) + ")" : "N/A"}.`
+            : "No records match the current slicer selection.";
+        }
+
+        const hotspotsEl = document.getElementById("aiHotspots");
+        const pairMap = new Map();
+        rows.forEach((r) => {
+          const k = `${r.Region} × ${r.Department}`;
+          if (!pairMap.has(k)) pairMap.set(k, { key: k, budget: 0, actual: 0, over: 0 });
+          const obj = pairMap.get(k);
+          obj.budget += r.Budget_USD;
+          obj.actual += r.Actual_USD;
+          if (r.Variance_Pct > 0.05) obj.over += 1;
+        });
+        const topPairs = [...pairMap.values()]
+          .map((d) => ({ ...d, varUsd: d.actual - d.budget, varPct: d.budget ? (d.actual - d.budget) / d.budget : 0 }))
+          .filter((d) => d.varUsd > 0)
+          .sort((a, b) => b.varUsd - a.varUsd)
+          .slice(0, 3);
+
+        hotspotsEl.innerHTML = topPairs.length
+          ? topPairs
+              .map(
+                (h) =>
+                  `<li><strong>${h.key}</strong>: ${fmtVarUSD(h.varUsd)} (${fmtPct(h.varPct)}) across ${h.over} over-budget month(s)</li>`
+              )
+              .join("")
+          : "<li>No over-budget hotspots in current selection.</li>";
+
+        const recsEl = document.getElementById("aiRecs");
+        recsEl.innerHTML = (baseInsights.recommendations || [])
+          .slice(0, 3)
+          .map((r) => `<li>${r}</li>`)
+          .join("");
+      }
+
+      function renderTable(rows) {
+        const sorted = [...rows].sort((a, b) => b.Variance_USD - a.Variance_USD).slice(0, 50);
+        document.getElementById("tblCountBadge").textContent = `Showing top ${sorted.length} of ${rows.length} rows`;
+        const tbody = document.getElementById("txnBody");
+        tbody.innerHTML = sorted
+          .map((r) => {
+            const pillCls =
+              r.Status === "Over Budget" ? "pill-red" : r.Status === "Under Budget" ? "pill-green" : "pill-amber";
+            return `<tr>
+              <td>${r.Transaction_ID}</td>
+              <td>${r.Month}</td>
+              <td>${r.Quarter}</td>
+              <td>${r.Region}</td>
+              <td>${r.Department}</td>
+              <td>${r.Category}</td>
+              <td>${fmtUSD(r.Budget_USD)}</td>
+              <td>${fmtUSD(r.Actual_USD)}</td>
+              <td style="font-weight:700;color:${r.Variance_USD > 0 ? '#DC2626' : '#059669'}">${fmtVarUSD(r.Variance_USD)}</td>
+              <td>${fmtPct(r.Variance_Pct)}</td>
+              <td><span class="pill ${pillCls}">${r.Status}</span></td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      function updateDashboard() {
+        const rows = getFilteredRows();
+        renderKPIs(rows);
+        renderDeptChart(rows);
+        renderTrendChart(rows);
+        renderHeatmap(rows);
+        renderAIInsights(rows);
+        renderTable(rows);
+      }
+
+      [fQuarter, fRegion, fDept, fStatus].forEach((el) => el.addEventListener("change", updateDashboard));
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        fQuarter.value = "ALL";
+        fRegion.value = "ALL";
+        fDept.value = "ALL";
+        fStatus.value = "ALL";
+        function parseCsvLine(line) {
+        const out = [];
+        let cur = "", inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = !inQuotes; }
+          else if (ch === "," && !inQuotes) { out.push(cur.trim()); cur = ""; }
+          else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function parseCustomCsv(text) {
+        const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter((l) => l.trim());
+        if (lines.length < 2) throw new Error("CSV must have a header row and at least 1 data row.");
+        const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+        const findCol = (candidates) => headers.findIndex((h) => candidates.includes(h));
+
+        const idxTxn = findCol(["transactionid", "txnid", "id"]);
+        const idxMonth = findCol(["month", "monthname"]);
+        const idxQuarter = findCol(["quarter", "qtr"]);
+        const idxRegion = findCol(["region", "regionname", "area"]);
+        const idxDept = findCol(["department", "dept", "departmentname"]);
+        const idxCat = findCol(["category", "expensecategory", "type"]);
+        const idxBudget = findCol(["budgetusd", "budget", "budgetamount", "planned"]);
+        const idxActual = findCol(["actualusd", "actual", "actualamount", "spend", "expense"]);
+
+        if (idxBudget === -1 || idxActual === -1) {
+          throw new Error("CSV must contain Budget (e.g. Budget or Budget_USD) and Actual (e.g. Actual or Actual_USD) columns.");
+        }
+
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          if (cols.length < 2) continue;
+          const budget = parseFloat((cols[idxBudget] || "0").replace(/[$,]/g, "")) || 0;
+          const actual = parseFloat((cols[idxActual] || "0").replace(/[$,]/g, "")) || 0;
+          const varUsd = actual - budget;
+          const varPct = budget ? varUsd / budget : 0;
+          const status = varPct > 0.05 ? "Over Budget" : varPct < 0 ? "Under Budget" : "Within Threshold";
+          parsed.push({
+            Transaction_ID: idxTxn >= 0 && cols[idxTxn] ? cols[idxTxn] : `CSV-${1000 + i}`,
+            Month: idxMonth >= 0 && cols[idxMonth] ? cols[idxMonth].slice(0, 3) : "Jan",
+            Quarter: idxQuarter >= 0 && cols[idxQuarter] ? cols[idxQuarter] : "Q1",
+            Region: idxRegion >= 0 && cols[idxRegion] ? cols[idxRegion] : "General",
+            Department: idxDept >= 0 && cols[idxDept] ? cols[idxDept] : "General",
+            Category: idxCat >= 0 && cols[idxCat] ? cols[idxCat] : "Operating Expense",
+            Budget_USD: budget,
+            Actual_USD: actual,
+            Variance_USD: varUsd,
+            Variance_Pct: varPct,
+            Status: status,
+          });
+        }
+        return parsed;
+      }
+
+      csvUpload.addEventListener("change", (evt) => {
+        const file = evt.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = parseCustomCsv(e.target.result);
+            if (!parsed.length) throw new Error("No valid rows found in CSV.");
+            allRows = parsed;
+            isCustomDataset = true;
+            defaultBtn.style.display = "inline-block";
+            rebuildSlicers();
+            updateDashboard();
+          } catch (err) {
+            alert("Could not load CSV: " + err.message);
+          }
+        };
+        reader.readAsText(file);
+        csvUpload.value = "";
+      });
+
+      defaultBtn.addEventListener("click", () => {
+        allRows = defaultRows.slice();
+        isCustomDataset = false;
+        defaultBtn.style.display = "none";
+        rebuildSlicers();
+        updateDashboard();
+      });
+
+      updateDashboard();
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const rows = getFilteredRows();
+        if (!rows.length) return;
+        const headers = Object.keys(rows[0]);
+        const csvLines = [
+          headers.join(","),
+          ...rows.map((r) => headers.map((h) => JSON.stringify(r[h])).join(",")),
+        ];
+        const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Budget_vs_Actual_Filtered.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      function parseCsvLine(line) {
+        const out = [];
+        let cur = "", inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = !inQuotes; }
+          else if (ch === "," && !inQuotes) { out.push(cur.trim()); cur = ""; }
+          else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function parseCustomCsv(text) {
+        const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter((l) => l.trim());
+        if (lines.length < 2) throw new Error("CSV must have a header row and at least 1 data row.");
+        const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+        const findCol = (candidates) => headers.findIndex((h) => candidates.includes(h));
+
+        const idxTxn = findCol(["transactionid", "txnid", "id"]);
+        const idxMonth = findCol(["month", "monthname"]);
+        const idxQuarter = findCol(["quarter", "qtr"]);
+        const idxRegion = findCol(["region", "regionname", "area"]);
+        const idxDept = findCol(["department", "dept", "departmentname"]);
+        const idxCat = findCol(["category", "expensecategory", "type"]);
+        const idxBudget = findCol(["budgetusd", "budget", "budgetamount", "planned"]);
+        const idxActual = findCol(["actualusd", "actual", "actualamount", "spend", "expense"]);
+
+        if (idxBudget === -1 || idxActual === -1) {
+          throw new Error("CSV must contain Budget (e.g. Budget or Budget_USD) and Actual (e.g. Actual or Actual_USD) columns.");
+        }
+
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          if (cols.length < 2) continue;
+          const budget = parseFloat((cols[idxBudget] || "0").replace(/[$,]/g, "")) || 0;
+          const actual = parseFloat((cols[idxActual] || "0").replace(/[$,]/g, "")) || 0;
+          const varUsd = actual - budget;
+          const varPct = budget ? varUsd / budget : 0;
+          const status = varPct > 0.05 ? "Over Budget" : varPct < 0 ? "Under Budget" : "Within Threshold";
+          parsed.push({
+            Transaction_ID: idxTxn >= 0 && cols[idxTxn] ? cols[idxTxn] : `CSV-${1000 + i}`,
+            Month: idxMonth >= 0 && cols[idxMonth] ? cols[idxMonth].slice(0, 3) : "Jan",
+            Quarter: idxQuarter >= 0 && cols[idxQuarter] ? cols[idxQuarter] : "Q1",
+            Region: idxRegion >= 0 && cols[idxRegion] ? cols[idxRegion] : "General",
+            Department: idxDept >= 0 && cols[idxDept] ? cols[idxDept] : "General",
+            Category: idxCat >= 0 && cols[idxCat] ? cols[idxCat] : "Operating Expense",
+            Budget_USD: budget,
+            Actual_USD: actual,
+            Variance_USD: varUsd,
+            Variance_Pct: varPct,
+            Status: status,
+          });
+        }
+        return parsed;
+      }
+
+      csvUpload.addEventListener("change", (evt) => {
+        const file = evt.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = parseCustomCsv(e.target.result);
+            if (!parsed.length) throw new Error("No valid rows found in CSV.");
+            allRows = parsed;
+            isCustomDataset = true;
+            defaultBtn.style.display = "inline-block";
+            rebuildSlicers();
+            updateDashboard();
+          } catch (err) {
+            alert("Could not load CSV: " + err.message);
+          }
+        };
+        reader.readAsText(file);
+        csvUpload.value = "";
+      });
+
+      defaultBtn.addEventListener("click", () => {
+        allRows = defaultRows.slice();
+        isCustomDataset = false;
+        defaultBtn.style.display = "none";
+        rebuildSlicers();
+        updateDashboard();
+      });
+
+      updateDashboard();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+Transaction_ID,Date_Key,Month,Quarter,Region_ID,Region,Dept_ID,Department,Category,Budget_USD,Actual_USD,Variance_USD,Variance_Pct,Status
+TXN-1001,2025-01,Jan,Q1,REG-01,North,DEPT-01,Engineering,Cloud & Software,50960,49010,-1950,-0.0383,Under Budget
+TXN-1002,2025-01,Jan,Q1,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,43310,42250,-1060,-0.0245,Under Budget
+TXN-1003,2025-01,Jan,Q1,REG-01,North,DEPT-03,Operations,Operations & Logistics,40650,42870,2220,0.0546,Over Budget
+TXN-1004,2025-01,Jan,Q1,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,32490,32150,-340,-0.0105,Under Budget
+TXN-1005,2025-01,Jan,Q1,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,22230,21130,-1100,-0.0495,Under Budget
+TXN-1006,2025-01,Jan,Q1,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,18180,17430,-750,-0.0413,Under Budget
+TXN-1007,2025-01,Jan,Q1,REG-02,South,DEPT-01,Engineering,Cloud & Software,45760,44640,-1120,-0.0245,Under Budget
+TXN-1008,2025-01,Jan,Q1,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,40180,40850,670,0.0167,Within Threshold
+TXN-1009,2025-01,Jan,Q1,REG-02,South,DEPT-03,Operations,Operations & Logistics,34670,35240,570,0.0164,Within Threshold
+TXN-1010,2025-01,Jan,Q1,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,30880,30380,-500,-0.0162,Under Budget
+TXN-1011,2025-01,Jan,Q1,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,20320,19100,-1220,-0.06,Under Budget
+TXN-1012,2025-01,Jan,Q1,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,16540,16060,-480,-0.029,Under Budget
+TXN-1013,2025-01,Jan,Q1,REG-03,East,DEPT-01,Engineering,Cloud & Software,48400,49200,800,0.0165,Within Threshold
+TXN-1014,2025-01,Jan,Q1,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,42770,42660,-110,-0.0026,Under Budget
+TXN-1015,2025-01,Jan,Q1,REG-03,East,DEPT-03,Operations,Operations & Logistics,39440,38910,-530,-0.0134,Under Budget
+TXN-1016,2025-01,Jan,Q1,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,32130,36500,4370,0.136,Over Budget
+TXN-1017,2025-01,Jan,Q1,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,22640,21790,-850,-0.0375,Under Budget
+TXN-1018,2025-01,Jan,Q1,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,17350,16260,-1090,-0.0628,Under Budget
+TXN-1019,2025-01,Jan,Q1,REG-04,West,DEPT-01,Engineering,Cloud & Software,55660,57670,2010,0.0361,Within Threshold
+TXN-1020,2025-01,Jan,Q1,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,49500,57510,8010,0.1618,Over Budget
+TXN-1021,2025-01,Jan,Q1,REG-04,West,DEPT-03,Operations,Operations & Logistics,45130,43990,-1140,-0.0253,Under Budget
+TXN-1022,2025-01,Jan,Q1,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,37680,38640,960,0.0255,Within Threshold
+TXN-1023,2025-01,Jan,Q1,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,26710,24850,-1860,-0.0696,Under Budget
+TXN-1024,2025-01,Jan,Q1,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,22000,20740,-1260,-0.0573,Under Budget
+TXN-1025,2025-01,Jan,Q1,REG-05,Central,DEPT-01,Engineering,Cloud & Software,42400,42600,200,0.0047,Within Threshold
+TXN-1026,2025-01,Jan,Q1,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,35860,36140,280,0.0078,Within Threshold
+TXN-1027,2025-01,Jan,Q1,REG-05,Central,DEPT-03,Operations,Operations & Logistics,33190,33670,480,0.0145,Within Threshold
+TXN-1028,2025-01,Jan,Q1,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,26610,25610,-1000,-0.0376,Under Budget
+TXN-1029,2025-01,Jan,Q1,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,18420,17180,-1240,-0.0673,Under Budget
+TXN-1030,2025-01,Jan,Q1,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,15840,14870,-970,-0.0612,Under Budget
+TXN-1031,2025-02,Feb,Q1,REG-01,North,DEPT-01,Engineering,Cloud & Software,51030,50400,-630,-0.0123,Under Budget
+TXN-1032,2025-02,Feb,Q1,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,45560,45200,-360,-0.0079,Under Budget
+TXN-1033,2025-02,Feb,Q1,REG-01,North,DEPT-03,Operations,Operations & Logistics,39150,40640,1490,0.0381,Within Threshold
+TXN-1034,2025-02,Feb,Q1,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,32960,32990,30,0.0009,Within Threshold
+TXN-1035,2025-02,Feb,Q1,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,23840,22250,-1590,-0.0667,Under Budget
+TXN-1036,2025-02,Feb,Q1,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,19650,18190,-1460,-0.0743,Under Budget
+TXN-1037,2025-02,Feb,Q1,REG-02,South,DEPT-01,Engineering,Cloud & Software,43950,42530,-1420,-0.0323,Under Budget
+TXN-1038,2025-02,Feb,Q1,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,40310,40930,620,0.0154,Within Threshold
+TXN-1039,2025-02,Feb,Q1,REG-02,South,DEPT-03,Operations,Operations & Logistics,35880,34600,-1280,-0.0357,Under Budget
+TXN-1040,2025-02,Feb,Q1,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,30110,31010,900,0.0299,Within Threshold
+TXN-1041,2025-02,Feb,Q1,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,20950,20360,-590,-0.0282,Under Budget
+TXN-1042,2025-02,Feb,Q1,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,16430,15790,-640,-0.039,Under Budget
+TXN-1043,2025-02,Feb,Q1,REG-03,East,DEPT-01,Engineering,Cloud & Software,48140,47110,-1030,-0.0214,Under Budget
+TXN-1044,2025-02,Feb,Q1,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,42470,41100,-1370,-0.0323,Under Budget
+TXN-1045,2025-02,Feb,Q1,REG-03,East,DEPT-03,Operations,Operations & Logistics,37800,37490,-310,-0.0082,Under Budget
+TXN-1046,2025-02,Feb,Q1,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,33160,37240,4080,0.123,Over Budget
+TXN-1047,2025-02,Feb,Q1,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,22000,21440,-560,-0.0255,Under Budget
+TXN-1048,2025-02,Feb,Q1,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,18530,17760,-770,-0.0416,Under Budget
+TXN-1049,2025-02,Feb,Q1,REG-04,West,DEPT-01,Engineering,Cloud & Software,58100,62500,4400,0.0757,Over Budget
+TXN-1050,2025-02,Feb,Q1,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,50560,59250,8690,0.1719,Over Budget
+TXN-1051,2025-02,Feb,Q1,REG-04,West,DEPT-03,Operations,Operations & Logistics,43780,43020,-760,-0.0174,Under Budget
+TXN-1052,2025-02,Feb,Q1,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,36920,37840,920,0.0249,Within Threshold
+TXN-1053,2025-02,Feb,Q1,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,27200,25530,-1670,-0.0614,Under Budget
+TXN-1054,2025-02,Feb,Q1,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,20840,20360,-480,-0.023,Under Budget
+TXN-1055,2025-02,Feb,Q1,REG-05,Central,DEPT-01,Engineering,Cloud & Software,39450,39210,-240,-0.0061,Under Budget
+TXN-1056,2025-02,Feb,Q1,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,34470,34930,460,0.0133,Within Threshold
+TXN-1057,2025-02,Feb,Q1,REG-05,Central,DEPT-03,Operations,Operations & Logistics,32990,31970,-1020,-0.0309,Under Budget
+TXN-1058,2025-02,Feb,Q1,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,27150,27110,-40,-0.0015,Under Budget
+TXN-1059,2025-02,Feb,Q1,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,18350,17350,-1000,-0.0545,Under Budget
+TXN-1060,2025-02,Feb,Q1,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,14950,14410,-540,-0.0361,Under Budget
+TXN-1061,2025-03,Mar,Q1,REG-01,North,DEPT-01,Engineering,Cloud & Software,50670,49750,-920,-0.0182,Under Budget
+TXN-1062,2025-03,Mar,Q1,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,47220,47480,260,0.0055,Within Threshold
+TXN-1063,2025-03,Mar,Q1,REG-01,North,DEPT-03,Operations,Operations & Logistics,40890,41550,660,0.0161,Within Threshold
+TXN-1064,2025-03,Mar,Q1,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,33850,33300,-550,-0.0162,Under Budget
+TXN-1065,2025-03,Mar,Q1,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,23960,22360,-1600,-0.0668,Under Budget
+TXN-1066,2025-03,Mar,Q1,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,18800,17550,-1250,-0.0665,Under Budget
+TXN-1067,2025-03,Mar,Q1,REG-02,South,DEPT-01,Engineering,Cloud & Software,48490,49470,980,0.0202,Within Threshold
+TXN-1068,2025-03,Mar,Q1,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,39690,38760,-930,-0.0234,Under Budget
+TXN-1069,2025-03,Mar,Q1,REG-02,South,DEPT-03,Operations,Operations & Logistics,37690,36750,-940,-0.0249,Under Budget
+TXN-1070,2025-03,Mar,Q1,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,30390,31160,770,0.0253,Within Threshold
+TXN-1071,2025-03,Mar,Q1,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21650,20940,-710,-0.0328,Under Budget
+TXN-1072,2025-03,Mar,Q1,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,18050,16710,-1340,-0.0742,Under Budget
+TXN-1073,2025-03,Mar,Q1,REG-03,East,DEPT-01,Engineering,Cloud & Software,49170,48660,-510,-0.0104,Under Budget
+TXN-1074,2025-03,Mar,Q1,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,43150,43630,480,0.0111,Within Threshold
+TXN-1075,2025-03,Mar,Q1,REG-03,East,DEPT-03,Operations,Operations & Logistics,39680,40830,1150,0.029,Within Threshold
+TXN-1076,2025-03,Mar,Q1,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,31900,36110,4210,0.132,Over Budget
+TXN-1077,2025-03,Mar,Q1,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,23320,21720,-1600,-0.0686,Under Budget
+TXN-1078,2025-03,Mar,Q1,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,18460,17290,-1170,-0.0634,Under Budget
+TXN-1079,2025-03,Mar,Q1,REG-04,West,DEPT-01,Engineering,Cloud & Software,58140,61430,3290,0.0566,Over Budget
+TXN-1080,2025-03,Mar,Q1,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,53410,61050,7640,0.143,Over Budget
+TXN-1081,2025-03,Mar,Q1,REG-04,West,DEPT-03,Operations,Operations & Logistics,48840,49740,900,0.0184,Within Threshold
+TXN-1082,2025-03,Mar,Q1,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,41040,42060,1020,0.0249,Within Threshold
+TXN-1083,2025-03,Mar,Q1,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,27950,26530,-1420,-0.0508,Under Budget
+TXN-1084,2025-03,Mar,Q1,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,21740,20080,-1660,-0.0764,Under Budget
+TXN-1085,2025-03,Mar,Q1,REG-05,Central,DEPT-01,Engineering,Cloud & Software,41620,42830,1210,0.0291,Within Threshold
+TXN-1086,2025-03,Mar,Q1,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,36080,36620,540,0.015,Within Threshold
+TXN-1087,2025-03,Mar,Q1,REG-05,Central,DEPT-03,Operations,Operations & Logistics,33150,32810,-340,-0.0103,Under Budget
+TXN-1088,2025-03,Mar,Q1,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,29040,29900,860,0.0296,Within Threshold
+TXN-1089,2025-03,Mar,Q1,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,19350,17980,-1370,-0.0708,Under Budget
+TXN-1090,2025-03,Mar,Q1,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,15500,14800,-700,-0.0452,Under Budget
+TXN-1091,2025-04,Apr,Q2,REG-01,North,DEPT-01,Engineering,Cloud & Software,50570,51190,620,0.0123,Within Threshold
+TXN-1092,2025-04,Apr,Q2,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,42540,42580,40,0.0009,Within Threshold
+TXN-1093,2025-04,Apr,Q2,REG-01,North,DEPT-03,Operations,Operations & Logistics,39910,40620,710,0.0178,Within Threshold
+TXN-1094,2025-04,Apr,Q2,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,34840,33640,-1200,-0.0344,Under Budget
+TXN-1095,2025-04,Apr,Q2,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,22520,21630,-890,-0.0395,Under Budget
+TXN-1096,2025-04,Apr,Q2,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,18500,18010,-490,-0.0265,Under Budget
+TXN-1097,2025-04,Apr,Q2,REG-02,South,DEPT-01,Engineering,Cloud & Software,44670,44740,70,0.0016,Within Threshold
+TXN-1098,2025-04,Apr,Q2,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,40280,39850,-430,-0.0107,Under Budget
+TXN-1099,2025-04,Apr,Q2,REG-02,South,DEPT-03,Operations,Operations & Logistics,36340,36220,-120,-0.0033,Under Budget
+TXN-1100,2025-04,Apr,Q2,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,31460,30650,-810,-0.0257,Under Budget
+TXN-1101,2025-04,Apr,Q2,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21260,20060,-1200,-0.0564,Under Budget
+TXN-1102,2025-04,Apr,Q2,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,17330,16270,-1060,-0.0612,Under Budget
+TXN-1103,2025-04,Apr,Q2,REG-03,East,DEPT-01,Engineering,Cloud & Software,48970,47260,-1710,-0.0349,Under Budget
+TXN-1104,2025-04,Apr,Q2,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,41860,43110,1250,0.0299,Within Threshold
+TXN-1105,2025-04,Apr,Q2,REG-03,East,DEPT-03,Operations,Operations & Logistics,39510,38130,-1380,-0.0349,Under Budget
+TXN-1106,2025-04,Apr,Q2,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,31270,36480,5210,0.1666,Over Budget
+TXN-1107,2025-04,Apr,Q2,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,22670,21360,-1310,-0.0578,Under Budget
+TXN-1108,2025-04,Apr,Q2,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,17510,16850,-660,-0.0377,Under Budget
+TXN-1109,2025-04,Apr,Q2,REG-04,West,DEPT-01,Engineering,Cloud & Software,58110,62130,4020,0.0692,Over Budget
+TXN-1110,2025-04,Apr,Q2,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,48420,56070,7650,0.158,Over Budget
+TXN-1111,2025-04,Apr,Q2,REG-04,West,DEPT-03,Operations,Operations & Logistics,46200,47390,1190,0.0258,Within Threshold
+TXN-1112,2025-04,Apr,Q2,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,37280,36090,-1190,-0.0319,Under Budget
+TXN-1113,2025-04,Apr,Q2,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,25570,23940,-1630,-0.0637,Under Budget
+TXN-1114,2025-04,Apr,Q2,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,21780,20300,-1480,-0.068,Under Budget
+TXN-1115,2025-04,Apr,Q2,REG-05,Central,DEPT-01,Engineering,Cloud & Software,41240,40350,-890,-0.0216,Under Budget
+TXN-1116,2025-04,Apr,Q2,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,35670,36500,830,0.0233,Within Threshold
+TXN-1117,2025-04,Apr,Q2,REG-05,Central,DEPT-03,Operations,Operations & Logistics,33190,32080,-1110,-0.0334,Under Budget
+TXN-1118,2025-04,Apr,Q2,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,27030,26470,-560,-0.0207,Under Budget
+TXN-1119,2025-04,Apr,Q2,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,17960,17210,-750,-0.0418,Under Budget
+TXN-1120,2025-04,Apr,Q2,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,15010,14310,-700,-0.0466,Under Budget
+TXN-1121,2025-05,May,Q2,REG-01,North,DEPT-01,Engineering,Cloud & Software,50110,48140,-1970,-0.0393,Under Budget
+TXN-1122,2025-05,May,Q2,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,42600,43530,930,0.0218,Within Threshold
+TXN-1123,2025-05,May,Q2,REG-01,North,DEPT-03,Operations,Operations & Logistics,41190,43320,2130,0.0517,Over Budget
+TXN-1124,2025-05,May,Q2,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,33820,32820,-1000,-0.0296,Under Budget
+TXN-1125,2025-05,May,Q2,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,22410,21830,-580,-0.0259,Under Budget
+TXN-1126,2025-05,May,Q2,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,19350,18850,-500,-0.0258,Under Budget
+TXN-1127,2025-05,May,Q2,REG-02,South,DEPT-01,Engineering,Cloud & Software,44540,43540,-1000,-0.0225,Under Budget
+TXN-1128,2025-05,May,Q2,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,38630,39190,560,0.0145,Within Threshold
+TXN-1129,2025-05,May,Q2,REG-02,South,DEPT-03,Operations,Operations & Logistics,37210,36780,-430,-0.0116,Under Budget
+TXN-1130,2025-05,May,Q2,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,30690,29790,-900,-0.0293,Under Budget
+TXN-1131,2025-05,May,Q2,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21620,21160,-460,-0.0213,Under Budget
+TXN-1132,2025-05,May,Q2,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,17530,16150,-1380,-0.0787,Under Budget
+TXN-1133,2025-05,May,Q2,REG-03,East,DEPT-01,Engineering,Cloud & Software,48910,48090,-820,-0.0168,Under Budget
+TXN-1134,2025-05,May,Q2,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,43450,44150,700,0.0161,Within Threshold
+TXN-1135,2025-05,May,Q2,REG-03,East,DEPT-03,Operations,Operations & Logistics,39110,39770,660,0.0169,Within Threshold
+TXN-1136,2025-05,May,Q2,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,31400,35490,4090,0.1303,Over Budget
+TXN-1137,2025-05,May,Q2,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,22660,21150,-1510,-0.0666,Under Budget
+TXN-1138,2025-05,May,Q2,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,18460,17320,-1140,-0.0618,Under Budget
+TXN-1139,2025-05,May,Q2,REG-04,West,DEPT-01,Engineering,Cloud & Software,58960,60810,1850,0.0314,Within Threshold
+TXN-1140,2025-05,May,Q2,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,49160,58590,9430,0.1918,Over Budget
+TXN-1141,2025-05,May,Q2,REG-04,West,DEPT-03,Operations,Operations & Logistics,47300,46330,-970,-0.0205,Under Budget
+TXN-1142,2025-05,May,Q2,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,38830,38360,-470,-0.0121,Under Budget
+TXN-1143,2025-05,May,Q2,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,27420,26770,-650,-0.0237,Under Budget
+TXN-1144,2025-05,May,Q2,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,20940,19490,-1450,-0.0692,Under Budget
+TXN-1145,2025-05,May,Q2,REG-05,Central,DEPT-01,Engineering,Cloud & Software,42310,41400,-910,-0.0215,Under Budget
+TXN-1146,2025-05,May,Q2,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,34580,34250,-330,-0.0095,Under Budget
+TXN-1147,2025-05,May,Q2,REG-05,Central,DEPT-03,Operations,Operations & Logistics,32890,32300,-590,-0.0179,Under Budget
+TXN-1148,2025-05,May,Q2,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,27430,27310,-120,-0.0044,Under Budget
+TXN-1149,2025-05,May,Q2,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,18530,17330,-1200,-0.0648,Under Budget
+TXN-1150,2025-05,May,Q2,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,15560,15180,-380,-0.0244,Under Budget
+TXN-1151,2025-06,Jun,Q2,REG-01,North,DEPT-01,Engineering,Cloud & Software,52070,52610,540,0.0104,Within Threshold
+TXN-1152,2025-06,Jun,Q2,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,46300,46620,320,0.0069,Within Threshold
+TXN-1153,2025-06,Jun,Q2,REG-01,North,DEPT-03,Operations,Operations & Logistics,40650,42410,1760,0.0433,Within Threshold
+TXN-1154,2025-06,Jun,Q2,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,34140,33520,-620,-0.0182,Under Budget
+TXN-1155,2025-06,Jun,Q2,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,24460,22940,-1520,-0.0621,Under Budget
+TXN-1156,2025-06,Jun,Q2,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,19170,18100,-1070,-0.0558,Under Budget
+TXN-1157,2025-06,Jun,Q2,REG-02,South,DEPT-01,Engineering,Cloud & Software,46200,44760,-1440,-0.0312,Under Budget
+TXN-1158,2025-06,Jun,Q2,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,40840,41890,1050,0.0257,Within Threshold
+TXN-1159,2025-06,Jun,Q2,REG-02,South,DEPT-03,Operations,Operations & Logistics,37710,38580,870,0.0231,Within Threshold
+TXN-1160,2025-06,Jun,Q2,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,31600,31000,-600,-0.019,Under Budget
+TXN-1161,2025-06,Jun,Q2,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21610,20250,-1360,-0.0629,Under Budget
+TXN-1162,2025-06,Jun,Q2,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,17510,16800,-710,-0.0405,Under Budget
+TXN-1163,2025-06,Jun,Q2,REG-03,East,DEPT-01,Engineering,Cloud & Software,49300,48850,-450,-0.0091,Under Budget
+TXN-1164,2025-06,Jun,Q2,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,42270,41980,-290,-0.0069,Under Budget
+TXN-1165,2025-06,Jun,Q2,REG-03,East,DEPT-03,Operations,Operations & Logistics,40400,41040,640,0.0158,Within Threshold
+TXN-1166,2025-06,Jun,Q2,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,32090,37090,5000,0.1558,Over Budget
+TXN-1167,2025-06,Jun,Q2,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,22900,22190,-710,-0.031,Under Budget
+TXN-1168,2025-06,Jun,Q2,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,18910,17650,-1260,-0.0666,Under Budget
+TXN-1169,2025-06,Jun,Q2,REG-04,West,DEPT-01,Engineering,Cloud & Software,57900,60490,2590,0.0447,Within Threshold
+TXN-1170,2025-06,Jun,Q2,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,51810,59290,7480,0.1444,Over Budget
+TXN-1171,2025-06,Jun,Q2,REG-04,West,DEPT-03,Operations,Operations & Logistics,46650,46840,190,0.0041,Within Threshold
+TXN-1172,2025-06,Jun,Q2,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,38590,38930,340,0.0088,Within Threshold
+TXN-1173,2025-06,Jun,Q2,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,27180,26080,-1100,-0.0405,Under Budget
+TXN-1174,2025-06,Jun,Q2,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,21370,20650,-720,-0.0337,Under Budget
+TXN-1175,2025-06,Jun,Q2,REG-05,Central,DEPT-01,Engineering,Cloud & Software,40700,40280,-420,-0.0103,Under Budget
+TXN-1176,2025-06,Jun,Q2,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,35820,36790,970,0.0271,Within Threshold
+TXN-1177,2025-06,Jun,Q2,REG-05,Central,DEPT-03,Operations,Operations & Logistics,33320,32100,-1220,-0.0366,Under Budget
+TXN-1178,2025-06,Jun,Q2,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,27450,27980,530,0.0193,Within Threshold
+TXN-1179,2025-06,Jun,Q2,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,19190,18420,-770,-0.0401,Under Budget
+TXN-1180,2025-06,Jun,Q2,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,16370,15990,-380,-0.0232,Under Budget
+TXN-1181,2025-07,Jul,Q3,REG-01,North,DEPT-01,Engineering,Cloud & Software,51980,52130,150,0.0029,Within Threshold
+TXN-1182,2025-07,Jul,Q3,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,44870,44660,-210,-0.0047,Under Budget
+TXN-1183,2025-07,Jul,Q3,REG-01,North,DEPT-03,Operations,Operations & Logistics,40960,43210,2250,0.0549,Over Budget
+TXN-1184,2025-07,Jul,Q3,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,34250,34020,-230,-0.0067,Under Budget
+TXN-1185,2025-07,Jul,Q3,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,22650,21700,-950,-0.0419,Under Budget
+TXN-1186,2025-07,Jul,Q3,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,19300,18480,-820,-0.0425,Under Budget
+TXN-1187,2025-07,Jul,Q3,REG-02,South,DEPT-01,Engineering,Cloud & Software,44780,43230,-1550,-0.0346,Under Budget
+TXN-1188,2025-07,Jul,Q3,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,39220,38400,-820,-0.0209,Under Budget
+TXN-1189,2025-07,Jul,Q3,REG-02,South,DEPT-03,Operations,Operations & Logistics,35580,35500,-80,-0.0022,Under Budget
+TXN-1190,2025-07,Jul,Q3,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,29520,28820,-700,-0.0237,Under Budget
+TXN-1191,2025-07,Jul,Q3,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21220,19600,-1620,-0.0763,Under Budget
+TXN-1192,2025-07,Jul,Q3,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,16970,16040,-930,-0.0548,Under Budget
+TXN-1193,2025-07,Jul,Q3,REG-03,East,DEPT-01,Engineering,Cloud & Software,46870,46370,-500,-0.0107,Under Budget
+TXN-1194,2025-07,Jul,Q3,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,43360,43400,40,0.0009,Within Threshold
+TXN-1195,2025-07,Jul,Q3,REG-03,East,DEPT-03,Operations,Operations & Logistics,38590,39360,770,0.02,Within Threshold
+TXN-1196,2025-07,Jul,Q3,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,32680,37100,4420,0.1353,Over Budget
+TXN-1197,2025-07,Jul,Q3,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,21740,21110,-630,-0.029,Under Budget
+TXN-1198,2025-07,Jul,Q3,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,18650,17990,-660,-0.0354,Under Budget
+TXN-1199,2025-07,Jul,Q3,REG-04,West,DEPT-01,Engineering,Cloud & Software,57810,60310,2500,0.0432,Within Threshold
+TXN-1200,2025-07,Jul,Q3,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,49270,59700,10430,0.2117,Over Budget
+TXN-1201,2025-07,Jul,Q3,REG-04,West,DEPT-03,Operations,Operations & Logistics,45000,45340,340,0.0076,Within Threshold
+TXN-1202,2025-07,Jul,Q3,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,38110,37030,-1080,-0.0283,Under Budget
+TXN-1203,2025-07,Jul,Q3,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,26330,25210,-1120,-0.0425,Under Budget
+TXN-1204,2025-07,Jul,Q3,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,20780,19820,-960,-0.0462,Under Budget
+TXN-1205,2025-07,Jul,Q3,REG-05,Central,DEPT-01,Engineering,Cloud & Software,39260,39460,200,0.0051,Within Threshold
+TXN-1206,2025-07,Jul,Q3,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,34660,34390,-270,-0.0078,Under Budget
+TXN-1207,2025-07,Jul,Q3,REG-05,Central,DEPT-03,Operations,Operations & Logistics,31140,30720,-420,-0.0135,Under Budget
+TXN-1208,2025-07,Jul,Q3,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,26570,26120,-450,-0.0169,Under Budget
+TXN-1209,2025-07,Jul,Q3,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,19090,18420,-670,-0.0351,Under Budget
+TXN-1210,2025-07,Jul,Q3,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,15710,14530,-1180,-0.0751,Under Budget
+TXN-1211,2025-08,Aug,Q3,REG-01,North,DEPT-01,Engineering,Cloud & Software,48460,48350,-110,-0.0023,Under Budget
+TXN-1212,2025-08,Aug,Q3,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,45860,45150,-710,-0.0155,Under Budget
+TXN-1213,2025-08,Aug,Q3,REG-01,North,DEPT-03,Operations,Operations & Logistics,40380,42100,1720,0.0426,Within Threshold
+TXN-1214,2025-08,Aug,Q3,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,34280,35190,910,0.0265,Within Threshold
+TXN-1215,2025-08,Aug,Q3,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,22540,20940,-1600,-0.071,Under Budget
+TXN-1216,2025-08,Aug,Q3,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,18330,17480,-850,-0.0464,Under Budget
+TXN-1217,2025-08,Aug,Q3,REG-02,South,DEPT-01,Engineering,Cloud & Software,44570,44970,400,0.009,Within Threshold
+TXN-1218,2025-08,Aug,Q3,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,40750,39600,-1150,-0.0282,Under Budget
+TXN-1219,2025-08,Aug,Q3,REG-02,South,DEPT-03,Operations,Operations & Logistics,36410,36860,450,0.0124,Within Threshold
+TXN-1220,2025-08,Aug,Q3,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,29460,29970,510,0.0173,Within Threshold
+TXN-1221,2025-08,Aug,Q3,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21680,19980,-1700,-0.0784,Under Budget
+TXN-1222,2025-08,Aug,Q3,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,16840,16460,-380,-0.0226,Under Budget
+TXN-1223,2025-08,Aug,Q3,REG-03,East,DEPT-01,Engineering,Cloud & Software,47600,48080,480,0.0101,Within Threshold
+TXN-1224,2025-08,Aug,Q3,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,40580,40920,340,0.0084,Within Threshold
+TXN-1225,2025-08,Aug,Q3,REG-03,East,DEPT-03,Operations,Operations & Logistics,38390,37130,-1260,-0.0328,Under Budget
+TXN-1226,2025-08,Aug,Q3,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,32700,38260,5560,0.17,Over Budget
+TXN-1227,2025-08,Aug,Q3,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,21330,20630,-700,-0.0328,Under Budget
+TXN-1228,2025-08,Aug,Q3,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,17780,16750,-1030,-0.0579,Under Budget
+TXN-1229,2025-08,Aug,Q3,REG-04,West,DEPT-01,Engineering,Cloud & Software,57630,62300,4670,0.081,Over Budget
+TXN-1230,2025-08,Aug,Q3,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,51700,65540,13840,0.2677,Over Budget
+TXN-1231,2025-08,Aug,Q3,REG-04,West,DEPT-03,Operations,Operations & Logistics,46090,46920,830,0.018,Within Threshold
+TXN-1232,2025-08,Aug,Q3,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,39040,38670,-370,-0.0095,Under Budget
+TXN-1233,2025-08,Aug,Q3,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,26890,25170,-1720,-0.064,Under Budget
+TXN-1234,2025-08,Aug,Q3,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,22130,21000,-1130,-0.0511,Under Budget
+TXN-1235,2025-08,Aug,Q3,REG-05,Central,DEPT-01,Engineering,Cloud & Software,40590,41040,450,0.0111,Within Threshold
+TXN-1236,2025-08,Aug,Q3,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,35040,35730,690,0.0197,Within Threshold
+TXN-1237,2025-08,Aug,Q3,REG-05,Central,DEPT-03,Operations,Operations & Logistics,33150,32030,-1120,-0.0338,Under Budget
+TXN-1238,2025-08,Aug,Q3,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,28030,27390,-640,-0.0228,Under Budget
+TXN-1239,2025-08,Aug,Q3,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,18650,17580,-1070,-0.0574,Under Budget
+TXN-1240,2025-08,Aug,Q3,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,14720,13700,-1020,-0.0693,Under Budget
+TXN-1241,2025-09,Sep,Q3,REG-01,North,DEPT-01,Engineering,Cloud & Software,50720,51520,800,0.0158,Within Threshold
+TXN-1242,2025-09,Sep,Q3,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,44840,45810,970,0.0216,Within Threshold
+TXN-1243,2025-09,Sep,Q3,REG-01,North,DEPT-03,Operations,Operations & Logistics,41760,42200,440,0.0105,Within Threshold
+TXN-1244,2025-09,Sep,Q3,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,35850,34630,-1220,-0.034,Under Budget
+TXN-1245,2025-09,Sep,Q3,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,24210,23370,-840,-0.0347,Under Budget
+TXN-1246,2025-09,Sep,Q3,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,19760,18760,-1000,-0.0506,Under Budget
+TXN-1247,2025-09,Sep,Q3,REG-02,South,DEPT-01,Engineering,Cloud & Software,48070,46460,-1610,-0.0335,Under Budget
+TXN-1248,2025-09,Sep,Q3,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,40180,40520,340,0.0085,Within Threshold
+TXN-1249,2025-09,Sep,Q3,REG-02,South,DEPT-03,Operations,Operations & Logistics,36610,36640,30,0.0008,Within Threshold
+TXN-1250,2025-09,Sep,Q3,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,31250,31160,-90,-0.0029,Under Budget
+TXN-1251,2025-09,Sep,Q3,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21400,20110,-1290,-0.0603,Under Budget
+TXN-1252,2025-09,Sep,Q3,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,17900,16740,-1160,-0.0648,Under Budget
+TXN-1253,2025-09,Sep,Q3,REG-03,East,DEPT-01,Engineering,Cloud & Software,47940,46670,-1270,-0.0265,Under Budget
+TXN-1254,2025-09,Sep,Q3,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,41940,41840,-100,-0.0024,Under Budget
+TXN-1255,2025-09,Sep,Q3,REG-03,East,DEPT-03,Operations,Operations & Logistics,39960,38880,-1080,-0.027,Under Budget
+TXN-1256,2025-09,Sep,Q3,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,32210,38050,5840,0.1813,Over Budget
+TXN-1257,2025-09,Sep,Q3,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,23520,22040,-1480,-0.0629,Under Budget
+TXN-1258,2025-09,Sep,Q3,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,17950,16760,-1190,-0.0663,Under Budget
+TXN-1259,2025-09,Sep,Q3,REG-04,West,DEPT-01,Engineering,Cloud & Software,57810,61400,3590,0.0621,Over Budget
+TXN-1260,2025-09,Sep,Q3,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,50970,63370,12400,0.2433,Over Budget
+TXN-1261,2025-09,Sep,Q3,REG-04,West,DEPT-03,Operations,Operations & Logistics,47710,46220,-1490,-0.0312,Under Budget
+TXN-1262,2025-09,Sep,Q3,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,40720,40490,-230,-0.0056,Under Budget
+TXN-1263,2025-09,Sep,Q3,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,28000,26550,-1450,-0.0518,Under Budget
+TXN-1264,2025-09,Sep,Q3,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,22140,20440,-1700,-0.0768,Under Budget
+TXN-1265,2025-09,Sep,Q3,REG-05,Central,DEPT-01,Engineering,Cloud & Software,43510,43220,-290,-0.0067,Under Budget
+TXN-1266,2025-09,Sep,Q3,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,37720,37270,-450,-0.0119,Under Budget
+TXN-1267,2025-09,Sep,Q3,REG-05,Central,DEPT-03,Operations,Operations & Logistics,32140,32270,130,0.004,Within Threshold
+TXN-1268,2025-09,Sep,Q3,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,27020,26220,-800,-0.0296,Under Budget
+TXN-1269,2025-09,Sep,Q3,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,19360,18970,-390,-0.0201,Under Budget
+TXN-1270,2025-09,Sep,Q3,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,15280,14610,-670,-0.0438,Under Budget
+TXN-1271,2025-10,Oct,Q4,REG-01,North,DEPT-01,Engineering,Cloud & Software,55700,54350,-1350,-0.0242,Under Budget
+TXN-1272,2025-10,Oct,Q4,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,47710,47310,-400,-0.0084,Under Budget
+TXN-1273,2025-10,Oct,Q4,REG-01,North,DEPT-03,Operations,Operations & Logistics,42890,49730,6840,0.1595,Over Budget
+TXN-1274,2025-10,Oct,Q4,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,35720,35840,120,0.0034,Within Threshold
+TXN-1275,2025-10,Oct,Q4,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,25170,24590,-580,-0.023,Under Budget
+TXN-1276,2025-10,Oct,Q4,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,19930,19130,-800,-0.0401,Under Budget
+TXN-1277,2025-10,Oct,Q4,REG-02,South,DEPT-01,Engineering,Cloud & Software,47900,46570,-1330,-0.0278,Under Budget
+TXN-1278,2025-10,Oct,Q4,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,41630,39970,-1660,-0.0399,Under Budget
+TXN-1279,2025-10,Oct,Q4,REG-02,South,DEPT-03,Operations,Operations & Logistics,38830,38890,60,0.0015,Within Threshold
+TXN-1280,2025-10,Oct,Q4,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,32280,31510,-770,-0.0239,Under Budget
+TXN-1281,2025-10,Oct,Q4,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,22950,21740,-1210,-0.0527,Under Budget
+TXN-1282,2025-10,Oct,Q4,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,18740,18130,-610,-0.0326,Under Budget
+TXN-1283,2025-10,Oct,Q4,REG-03,East,DEPT-01,Engineering,Cloud & Software,52360,52690,330,0.0063,Within Threshold
+TXN-1284,2025-10,Oct,Q4,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,46930,46450,-480,-0.0102,Under Budget
+TXN-1285,2025-10,Oct,Q4,REG-03,East,DEPT-03,Operations,Operations & Logistics,41190,41410,220,0.0053,Within Threshold
+TXN-1286,2025-10,Oct,Q4,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,35690,41170,5480,0.1535,Over Budget
+TXN-1287,2025-10,Oct,Q4,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,23120,22310,-810,-0.035,Under Budget
+TXN-1288,2025-10,Oct,Q4,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,19550,18130,-1420,-0.0726,Under Budget
+TXN-1289,2025-10,Oct,Q4,REG-04,West,DEPT-01,Engineering,Cloud & Software,63150,68620,5470,0.0866,Over Budget
+TXN-1290,2025-10,Oct,Q4,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,54430,66120,11690,0.2148,Over Budget
+TXN-1291,2025-10,Oct,Q4,REG-04,West,DEPT-03,Operations,Operations & Logistics,47440,46980,-460,-0.0097,Under Budget
+TXN-1292,2025-10,Oct,Q4,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,40880,39960,-920,-0.0225,Under Budget
+TXN-1293,2025-10,Oct,Q4,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,27580,26760,-820,-0.0297,Under Budget
+TXN-1294,2025-10,Oct,Q4,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,23470,23000,-470,-0.02,Under Budget
+TXN-1295,2025-10,Oct,Q4,REG-05,Central,DEPT-01,Engineering,Cloud & Software,44670,43730,-940,-0.021,Under Budget
+TXN-1296,2025-10,Oct,Q4,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,37140,37620,480,0.0129,Within Threshold
+TXN-1297,2025-10,Oct,Q4,REG-05,Central,DEPT-03,Operations,Operations & Logistics,34800,35000,200,0.0057,Within Threshold
+TXN-1298,2025-10,Oct,Q4,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,30350,29520,-830,-0.0273,Under Budget
+TXN-1299,2025-10,Oct,Q4,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,20330,19300,-1030,-0.0507,Under Budget
+TXN-1300,2025-10,Oct,Q4,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,15980,15020,-960,-0.0601,Under Budget
+TXN-1301,2025-11,Nov,Q4,REG-01,North,DEPT-01,Engineering,Cloud & Software,55170,56280,1110,0.0201,Within Threshold
+TXN-1302,2025-11,Nov,Q4,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,46980,47380,400,0.0085,Within Threshold
+TXN-1303,2025-11,Nov,Q4,REG-01,North,DEPT-03,Operations,Operations & Logistics,42360,48740,6380,0.1506,Over Budget
+TXN-1304,2025-11,Nov,Q4,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,36430,36130,-300,-0.0082,Under Budget
+TXN-1305,2025-11,Nov,Q4,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,24580,24040,-540,-0.022,Under Budget
+TXN-1306,2025-11,Nov,Q4,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,20260,19840,-420,-0.0207,Under Budget
+TXN-1307,2025-11,Nov,Q4,REG-02,South,DEPT-01,Engineering,Cloud & Software,49870,49770,-100,-0.002,Under Budget
+TXN-1308,2025-11,Nov,Q4,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,42790,41640,-1150,-0.0269,Under Budget
+TXN-1309,2025-11,Nov,Q4,REG-02,South,DEPT-03,Operations,Operations & Logistics,38560,39060,500,0.013,Within Threshold
+TXN-1310,2025-11,Nov,Q4,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,33160,33600,440,0.0133,Within Threshold
+TXN-1311,2025-11,Nov,Q4,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,22040,21500,-540,-0.0245,Under Budget
+TXN-1312,2025-11,Nov,Q4,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,18380,17040,-1340,-0.0729,Under Budget
+TXN-1313,2025-11,Nov,Q4,REG-03,East,DEPT-01,Engineering,Cloud & Software,53800,53940,140,0.0026,Within Threshold
+TXN-1314,2025-11,Nov,Q4,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,44410,43130,-1280,-0.0288,Under Budget
+TXN-1315,2025-11,Nov,Q4,REG-03,East,DEPT-03,Operations,Operations & Logistics,41210,41150,-60,-0.0015,Under Budget
+TXN-1316,2025-11,Nov,Q4,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,33440,40150,6710,0.2007,Over Budget
+TXN-1317,2025-11,Nov,Q4,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,23690,22980,-710,-0.03,Under Budget
+TXN-1318,2025-11,Nov,Q4,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,19440,18480,-960,-0.0494,Under Budget
+TXN-1319,2025-11,Nov,Q4,REG-04,West,DEPT-01,Engineering,Cloud & Software,61080,66500,5420,0.0887,Over Budget
+TXN-1320,2025-11,Nov,Q4,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,53320,65740,12420,0.2329,Over Budget
+TXN-1321,2025-11,Nov,Q4,REG-04,West,DEPT-03,Operations,Operations & Logistics,50910,50680,-230,-0.0045,Under Budget
+TXN-1322,2025-11,Nov,Q4,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,42730,43610,880,0.0206,Within Threshold
+TXN-1323,2025-11,Nov,Q4,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,28000,26460,-1540,-0.055,Under Budget
+TXN-1324,2025-11,Nov,Q4,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,24140,23400,-740,-0.0307,Under Budget
+TXN-1325,2025-11,Nov,Q4,REG-05,Central,DEPT-01,Engineering,Cloud & Software,43300,42470,-830,-0.0192,Under Budget
+TXN-1326,2025-11,Nov,Q4,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,38820,39980,1160,0.0299,Within Threshold
+TXN-1327,2025-11,Nov,Q4,REG-05,Central,DEPT-03,Operations,Operations & Logistics,34860,33830,-1030,-0.0295,Under Budget
+TXN-1328,2025-11,Nov,Q4,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,29470,29000,-470,-0.0159,Under Budget
+TXN-1329,2025-11,Nov,Q4,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,20280,19210,-1070,-0.0528,Under Budget
+TXN-1330,2025-11,Nov,Q4,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,16290,15670,-620,-0.0381,Under Budget
+TXN-1331,2025-12,Dec,Q4,REG-01,North,DEPT-01,Engineering,Cloud & Software,54740,53450,-1290,-0.0236,Under Budget
+TXN-1332,2025-12,Dec,Q4,REG-01,North,DEPT-02,Sales & Marketing,Marketing Campaigns,48680,46880,-1800,-0.037,Under Budget
+TXN-1333,2025-12,Dec,Q4,REG-01,North,DEPT-03,Operations,Operations & Logistics,43940,50560,6620,0.1507,Over Budget
+TXN-1334,2025-12,Dec,Q4,REG-01,North,DEPT-04,IT Infrastructure,Cloud & Software,35960,36190,230,0.0064,Within Threshold
+TXN-1335,2025-12,Dec,Q4,REG-01,North,DEPT-05,Human Resources,Payroll & Contractors,25590,24300,-1290,-0.0504,Under Budget
+TXN-1336,2025-12,Dec,Q4,REG-01,North,DEPT-06,Finance & Admin,Office & Equipment,19660,18780,-880,-0.0448,Under Budget
+TXN-1337,2025-12,Dec,Q4,REG-02,South,DEPT-01,Engineering,Cloud & Software,50700,51770,1070,0.0211,Within Threshold
+TXN-1338,2025-12,Dec,Q4,REG-02,South,DEPT-02,Sales & Marketing,Marketing Campaigns,42890,42750,-140,-0.0033,Under Budget
+TXN-1339,2025-12,Dec,Q4,REG-02,South,DEPT-03,Operations,Operations & Logistics,38850,39260,410,0.0106,Within Threshold
+TXN-1340,2025-12,Dec,Q4,REG-02,South,DEPT-04,IT Infrastructure,Cloud & Software,32600,32790,190,0.0058,Within Threshold
+TXN-1341,2025-12,Dec,Q4,REG-02,South,DEPT-05,Human Resources,Payroll & Contractors,21950,21470,-480,-0.0219,Under Budget
+TXN-1342,2025-12,Dec,Q4,REG-02,South,DEPT-06,Finance & Admin,Office & Equipment,18230,17480,-750,-0.0411,Under Budget
+TXN-1343,2025-12,Dec,Q4,REG-03,East,DEPT-01,Engineering,Cloud & Software,53300,54350,1050,0.0197,Within Threshold
+TXN-1344,2025-12,Dec,Q4,REG-03,East,DEPT-02,Sales & Marketing,Marketing Campaigns,46660,46030,-630,-0.0135,Under Budget
+TXN-1345,2025-12,Dec,Q4,REG-03,East,DEPT-03,Operations,Operations & Logistics,40440,40860,420,0.0104,Within Threshold
+TXN-1346,2025-12,Dec,Q4,REG-03,East,DEPT-04,IT Infrastructure,Cloud & Software,35280,40990,5710,0.1618,Over Budget
+TXN-1347,2025-12,Dec,Q4,REG-03,East,DEPT-05,Human Resources,Payroll & Contractors,22940,22370,-570,-0.0248,Under Budget
+TXN-1348,2025-12,Dec,Q4,REG-03,East,DEPT-06,Finance & Admin,Office & Equipment,20210,19120,-1090,-0.0539,Under Budget
+TXN-1349,2025-12,Dec,Q4,REG-04,West,DEPT-01,Engineering,Cloud & Software,60210,65170,4960,0.0824,Over Budget
+TXN-1350,2025-12,Dec,Q4,REG-04,West,DEPT-02,Sales & Marketing,Marketing Campaigns,54190,68510,14320,0.2643,Over Budget
+TXN-1351,2025-12,Dec,Q4,REG-04,West,DEPT-03,Operations,Operations & Logistics,47460,48210,750,0.0158,Within Threshold
+TXN-1352,2025-12,Dec,Q4,REG-04,West,DEPT-04,IT Infrastructure,Cloud & Software,40790,40230,-560,-0.0137,Under Budget
+TXN-1353,2025-12,Dec,Q4,REG-04,West,DEPT-05,Human Resources,Payroll & Contractors,27700,26420,-1280,-0.0462,Under Budget
+TXN-1354,2025-12,Dec,Q4,REG-04,West,DEPT-06,Finance & Admin,Office & Equipment,23870,22070,-1800,-0.0754,Under Budget
+TXN-1355,2025-12,Dec,Q4,REG-05,Central,DEPT-01,Engineering,Cloud & Software,45370,45520,150,0.0033,Within Threshold
+TXN-1356,2025-12,Dec,Q4,REG-05,Central,DEPT-02,Sales & Marketing,Marketing Campaigns,37760,38660,900,0.0238,Within Threshold
+TXN-1357,2025-12,Dec,Q4,REG-05,Central,DEPT-03,Operations,Operations & Logistics,33890,33630,-260,-0.0077,Under Budget
+TXN-1358,2025-12,Dec,Q4,REG-05,Central,DEPT-04,IT Infrastructure,Cloud & Software,28800,28160,-640,-0.0222,Under Budget
+TXN-1359,2025-12,Dec,Q4,REG-05,Central,DEPT-05,Human Resources,Payroll & Contractors,19400,18900,-500,-0.0258,Under Budget
+TXN-1360,2025-12,Dec,Q4,REG-05,Central,DEPT-06,Finance & Admin,Office & Equipment,16760,15860,-900,-0.0537,Under Budget
